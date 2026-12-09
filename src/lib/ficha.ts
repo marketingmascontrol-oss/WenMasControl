@@ -1,7 +1,7 @@
 // Ficha técnica a partir de la descripción del producto.
 //
 // El catálogo heredado de Wincol trae casi todas las descripciones cortas como
-// pares «Etiqueta: valor.» (152 de 158 al copiarlo): «Marca: Blue Dress.
+// pares «Etiqueta: valor.» (152 de 158 al copiarlo): «Marca: MASE.
 // Acabado: … Calidad: …». Wincol las muestra como un párrafo corrido; acá se
 // leen como lo que son, una ficha, y de ahí sale también la marca cuando el
 // campo `marca` viene vacío (155 de 158).
@@ -51,7 +51,7 @@ export function marcaDe(producto: { marca: string | null; descripcion_corta: str
   if (producto.marca?.trim()) return producto.marca.trim();
   const dato = leerFicha(producto.descripcion_corta).datos.find((d) => /^marca$/i.test(d.etiqueta));
   if (!dato) return null;
-  // «Blue Dress (Edición Especial)» → «Blue Dress»; «Genérico / Industrial» no es marca.
+  // «MASE (Edición Especial)» → «MASE»; «Genérico / Industrial» no es marca.
   const valor = dato.valor.replace(/\s*\(.*\)\s*$/, "").trim();
   return /gen[eé]rico/i.test(valor) ? null : valor;
 }
